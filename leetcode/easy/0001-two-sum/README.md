@@ -60,9 +60,9 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 ## Solution
 
 **Language:** Java  
-**Runtime:** 39 ms (beats 36.75%)  
-**Memory:** 46.6 MB (beats 74.59%)  
-**Submitted:** 2026-11-24T14:45:44.486Z  
+**Runtime:** 41 ms (beats 33.15%)  
+**Memory:** 46.1 MB (beats 94.58%)  
+**Submitted:** 2026-11-29T15:17:51.823Z  
 
 ```java
 class Solution {
