@@ -16,6 +16,8 @@ Return `true`  *if*  `n`  *is a happy number, and*  `false`  *if not*.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -46,9 +48,9 @@ Output: false
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 42.3 MB (beats 79.13%)  
-**Submitted:** 2026-09-03T19:05:18.889Z  
+**Runtime:** 1 ms (beats 93.86%)  
+**Memory:** 41.9 MB (beats 74.20%)  
+**Submitted:** 2026-11-30T15:37:35.804Z  
 
 ```java
 class Solution {
