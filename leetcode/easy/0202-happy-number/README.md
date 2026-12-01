@@ -48,23 +48,31 @@ Output: false
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 94.20%)  
-**Memory:** 41.7 MB (beats 90.02%)  
-**Submitted:** 2026-12-01T13:21:05.227Z  
+**Runtime:** 2 ms (beats 38.29%)  
+**Memory:** 42.1 MB (beats 40.78%)  
+**Submitted:** 2026-12-01T13:57:39.119Z  
 
 ```java
 class Solution {
     public boolean isHappy(int n) {
-        while(n != 1 && n != 4){
-            int sum = 0;
-            while(n > 0){
-                int digit = n % 10;
-                sum = sum + digit*digit;
-                n = n / 10;
+        HashSet<Integer> set = new HashSet<>();
+        while(n != 1){
+           if( set.contains(n)){
+                return false;
             }
-            n = sum;
+            set.add(n);
+            n=digits(n);
         }
         return n==1;
+    }
+    private int digits(int n){
+        int sum = 0;
+        while(n>0){
+            int digit=n%10;
+            sum+=digit*digit;
+            n=n/10;
+        }
+        return sum;
     }
 }
 ```
