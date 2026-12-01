@@ -48,9 +48,9 @@ Output: false
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 93.86%)  
-**Memory:** 41.9 MB (beats 74.20%)  
-**Submitted:** 2026-11-30T15:37:35.804Z  
+**Runtime:** 1 ms (beats 94.20%)  
+**Memory:** 41.7 MB (beats 90.02%)  
+**Submitted:** 2026-12-01T13:21:05.227Z  
 
 ```java
 class Solution {
@@ -64,11 +64,7 @@ class Solution {
             }
             n = sum;
         }
-        if(n == 1){
-            return true;
-        }
-            return false;
-        
+        return n==1;
     }
 }
 ```
