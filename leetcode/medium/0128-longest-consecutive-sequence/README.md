@@ -47,13 +47,16 @@ Output: 3
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 41.9 MB  
-**Submitted:** 2026-12-01T13:15:59.775Z  
+**Runtime:** 32 ms (beats 47.79%)  
+**Memory:** 94.8 MB (beats 72.18%)  
+**Submitted:** 2026-12-01T13:19:49.042Z  
 
 ```java
 class Solution {
     public int longestConsecutive(int[] nums) {
+        if(nums.length==0){
+            return 0;
+        }
       int count = 1;
       int max = 1;
       Set<Integer> set = new HashSet<>();
@@ -64,6 +67,7 @@ class Solution {
         if(set.contains(num-1)){
             continue;
         }else{
+            count=1;
             int curr = num;
     while((set.contains(curr+1))) {
 
@@ -74,8 +78,6 @@ class Solution {
 }
         if(max<count){
     max=count;
-}else{
-    max=1;
 }
 }
 
