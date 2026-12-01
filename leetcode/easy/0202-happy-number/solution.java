@@ -1,14 +1,22 @@
 class Solution {
     public boolean isHappy(int n) {
-        while(n != 1 && n != 4){
-            int sum = 0;
-            while(n > 0){
-                int digit = n % 10;
-                sum = sum + digit*digit;
-                n = n / 10;
+        HashSet<Integer> set = new HashSet<>();
+        while(n != 1){
+           if( set.contains(n)){
+                return false;
             }
-            n = sum;
+            set.add(n);
+            n=digits(n);
         }
         return n==1;
+    }
+    private int digits(int n){
+        int sum = 0;
+        while(n>0){
+            int digit=n%10;
+            sum+=digit*digit;
+            n=n/10;
+        }
+        return sum;
     }
 }
