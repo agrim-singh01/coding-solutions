@@ -43,9 +43,9 @@ Hence, we return false.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 41.7 MB  
-**Submitted:** 2026-12-02T10:53:56.846Z  
+**Runtime:** 26 ms (beats 39.39%)  
+**Memory:** 47.6 MB (beats 62.94%)  
+**Submitted:** 2026-12-02T10:56:01.051Z  
 
 ```java
 class Solution {
@@ -55,7 +55,7 @@ class Solution {
             Set<Integer> set1 = new HashSet<>();
             Set<Integer> set2 = new HashSet<>();
             for(int j=0;j<matrix[i].length;j++){
-                if(!set1.add(matrix[i][j]) && !set2.add(matrix[i][j])){
+                if(!set1.add(matrix[i][j]) || !set2.add(matrix[j][i])){
                     return false;
                 }
             }
