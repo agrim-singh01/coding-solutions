@@ -10,11 +10,10 @@ class Solution {
        }
        for(int i=0;i<t.length();i++){
         char tt = t.charAt(i);
-      
+        if(map.containsKey(tt) && map.get(tt)>0){
         int curr = map.getOrDefault(tt,0);
         map.put(tt,curr-1);
-        
-        if(curr == 0){
+        }else{
             return false;
         }
        }
