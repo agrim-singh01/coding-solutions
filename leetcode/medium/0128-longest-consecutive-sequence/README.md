@@ -48,8 +48,8 @@ Output: 3
 
 **Language:** Java  
 **Runtime:** 1 ms  
-**Memory:** 42 MB  
-**Submitted:** 2026-12-02T06:35:36.936Z  
+**Memory:** 42.1 MB  
+**Submitted:** 2026-12-02T06:35:49.573Z  
 
 ```java
 class Solution {
@@ -59,8 +59,6 @@ class Solution {
         for(int i=0;i<nums.length-1;i++){
             if(nums[i]+1==nums[i+1]){
                 count++;
-            }else{
-                count=0;
             }
         }
         return count;
