@@ -48,8 +48,8 @@ Output: 3
 
 **Language:** Java  
 **Runtime:** 31 ms (beats 71.16%)  
-**Memory:** 95.3 MB (beats 39.43%)  
-**Submitted:** 2026-12-02T08:06:03.111Z  
+**Memory:** 94.8 MB (beats 72.30%)  
+**Submitted:** 2026-12-02T08:06:54.381Z  
 
 ```java
 class Solution {
@@ -64,9 +64,10 @@ class Solution {
         }
         for(int num : set){
             
-            if(set.contains(num-1)){
-                continue;
-            }else{
+            // if(set.contains(num-1)){
+            //     continue;
+            // }else{
+            if(!set.contains(num-1)){
                 int count = 1;
             int curr=num;
                 while(set.contains(curr+1)){
