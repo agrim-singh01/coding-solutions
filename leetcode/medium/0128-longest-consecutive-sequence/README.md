@@ -47,9 +47,9 @@ Output: 3
 ## Solution
 
 **Language:** Java  
-**Runtime:** 32 ms (beats 48.07%)  
-**Memory:** 95 MB (beats 65.10%)  
-**Submitted:** 2026-12-02T08:04:50.230Z  
+**Runtime:** 31 ms (beats 71.16%)  
+**Memory:** 95.3 MB (beats 39.43%)  
+**Submitted:** 2026-12-02T08:06:03.111Z  
 
 ```java
 class Solution {
@@ -63,11 +63,12 @@ class Solution {
             set.add(num);
         }
         for(int num : set){
-            int count = 1;
-            int curr=num;
+            
             if(set.contains(num-1)){
                 continue;
             }else{
+                int count = 1;
+            int curr=num;
                 while(set.contains(curr+1)){
                     count++;
                     curr++;
