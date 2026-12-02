@@ -46,9 +46,9 @@ All elements are distinct.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 13 ms (beats 99.38%)  
-**Memory:** 108.3 MB (beats 22.04%)  
-**Submitted:** 2026-12-02T04:59:31.667Z  
+**Runtime:** 14 ms (beats 91.89%)  
+**Memory:** 108.6 MB (beats 13.34%)  
+**Submitted:** 2026-12-02T04:58:54.723Z  
 
 ```java
 class Solution {
@@ -59,7 +59,9 @@ class Solution {
             //     return true;
             // }
             // set.add(num);
-            if(!set.add(num)) return true;
+            if(!set.add(num)){
+                return true;
+            }
         }
         return false;
     }
