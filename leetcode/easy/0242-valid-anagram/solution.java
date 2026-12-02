@@ -3,16 +3,21 @@ class Solution {
        if(s.length() != t.length()){
         return false;
        }
-       HashMap<Character,Integer> map1 = new HashMap<>();
-       HashMap<Character,Integer> map2 = new HashMap<>();
+       HashMap<Character,Integer> map = new HashMap<>();
        for(int i=0;i<s.length();i++){
         char ss = s.charAt(i);
-        map1.put(ss,map1.getOrDefault(ss,0)+1);
+        map.put(ss,map.getOrDefault(ss,0)+1);
        }
        for(int i=0;i<t.length();i++){
         char tt = t.charAt(i);
-        map2.put(tt,map2.getOrDefault(tt,0)+1);
+      
+        int curr = map.getOrDefault(tt,0);
+        map.put(tt,curr-1);
+        
+        if(curr == 0){
+            return false;
+        }
        }
-       return map1.equals(map2); 
+       return true; 
     }
 }
