@@ -6,7 +6,9 @@ class Solution {
             //     return true;
             // }
             // set.add(num);
-            if(!set.add(num)) return true;
+            if(!set.add(num)){
+                return true;
+            }
         }
         return false;
     }
