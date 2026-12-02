@@ -9,11 +9,12 @@ class Solution {
             set.add(num);
         }
         for(int num : set){
-            int count = 1;
-            int curr=num;
+            
             if(set.contains(num-1)){
                 continue;
             }else{
+                int count = 1;
+            int curr=num;
                 while(set.contains(curr+1)){
                     count++;
                     curr++;
