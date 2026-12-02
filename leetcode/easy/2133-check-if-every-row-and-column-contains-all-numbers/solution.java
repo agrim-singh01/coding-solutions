@@ -5,7 +5,7 @@ class Solution {
             Set<Integer> set1 = new HashSet<>();
             Set<Integer> set2 = new HashSet<>();
             for(int j=0;j<matrix[i].length;j++){
-                if(!set1.add(matrix[i][j]) && !set2.add(matrix[i][j])){
+                if(!set1.add(matrix[i][j]) || !set2.add(matrix[j][i])){
                     return false;
                 }
             }
