@@ -47,21 +47,35 @@ Output: 3
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms  
-**Memory:** 42.1 MB  
-**Submitted:** 2026-12-02T06:35:49.573Z  
+**Runtime:** 32 ms (beats 48.07%)  
+**Memory:** 95 MB (beats 65.10%)  
+**Submitted:** 2026-12-02T08:04:50.230Z  
 
 ```java
 class Solution {
     public int longestConsecutive(int[] nums) {
-        Arrays.sort(nums);
-        int count=1;
-        for(int i=0;i<nums.length-1;i++){
-            if(nums[i]+1==nums[i+1]){
-                count++;
+        if(nums.length==0){
+            return 0;
+        }
+        int max=1;
+        Set<Integer> set = new HashSet<>();
+        for(int num : nums){
+            set.add(num);
+        }
+        for(int num : set){
+            int count = 1;
+            int curr=num;
+            if(set.contains(num-1)){
+                continue;
+            }else{
+                while(set.contains(curr+1)){
+                    count++;
+                    curr++;
+                }
+                max = Math.max(count,max);
             }
         }
-        return count;
+        return max;
     }
 }
 ```
