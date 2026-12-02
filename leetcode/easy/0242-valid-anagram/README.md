@@ -37,8 +37,8 @@ Java
 
 **Language:** Java  
 **Runtime:** 16 ms (beats 25.45%)  
-**Memory:** 46.1 MB (beats 31.67%)  
-**Submitted:** 2026-12-02T19:17:36.146Z  
+**Memory:** 45.9 MB (beats 37.94%)  
+**Submitted:** 2026-12-02T19:21:06.336Z  
 
 ```java
 class Solution {
@@ -53,11 +53,10 @@ class Solution {
        }
        for(int i=0;i<t.length();i++){
         char tt = t.charAt(i);
-      
+        if(map.containsKey(tt) && map.get(tt)>0){
         int curr = map.getOrDefault(tt,0);
         map.put(tt,curr-1);
-        
-        if(curr == 0){
+        }else{
             return false;
         }
        }
