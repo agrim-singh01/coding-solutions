@@ -65,9 +65,9 @@ Explanation: Same as Example 1, except with the 5 in the top left corner being m
 ## Solution
 
 **Language:** Java  
-**Runtime:** 4 ms (beats 32.45%)  
-**Memory:** 46 MB (beats 55.01%)  
-**Submitted:** 2026-12-02T10:44:15.896Z  
+**Runtime:** 3 ms (beats 51.51%)  
+**Memory:** 45.7 MB (beats 84.81%)  
+**Submitted:** 2026-12-03T16:28:40.098Z  
 
 ```java
 class Solution {
