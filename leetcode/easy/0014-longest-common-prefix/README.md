@@ -10,6 +10,8 @@ If there is no common prefix, return an empty string `""`.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -38,9 +40,9 @@ Explanation: There is no common prefix among the input strings.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 58.69%)  
-**Memory:** 42.8 MB (beats 86.34%)  
-**Submitted:** 2026-10-28T14:49:07.176Z  
+**Runtime:** 1 ms (beats 60.69%)  
+**Memory:** 42.4 MB (beats 95.44%)  
+**Submitted:** 2026-12-05T17:41:31.801Z  
 
 ```java
 class Solution {
