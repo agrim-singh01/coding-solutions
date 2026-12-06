@@ -67,16 +67,16 @@ It does not matter what you leave beyond the returned k (hence they are undersco
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.5 MB  
-**Submitted:** 2026-12-06T14:56:40.958Z  
+**Runtime:** 1 ms (beats 96.66%)  
+**Memory:** 45.7 MB (beats 97.08%)  
+**Submitted:** 2026-12-06T15:11:15.431Z  
 
 ```java
 class Solution {
     public int removeDuplicates(int[] nums) {
         int k = 1;
         for(int i=1;i<nums.length;i++){
-            if(nums[i-1] != nums[i]){
+            if(nums[k-1] != nums[i]){
                 nums[k]  = nums[i];
                 k++;
              }
