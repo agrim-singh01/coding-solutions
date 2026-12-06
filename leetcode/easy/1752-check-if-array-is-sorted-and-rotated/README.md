@@ -53,9 +53,9 @@ You can rotate the array by x = 0 positions (i.e. no rotation) to make nums.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 42.5 MB (beats 56.96%)  
-**Submitted:** 2026-12-06T12:47:31.091Z  
+**Runtime:** 0 ms  
+**Memory:** 42.2 MB  
+**Submitted:** 2026-12-06T12:47:36.941Z  
 
 ```java
 class Solution {
