@@ -8,6 +8,8 @@ Given an array `nums` containing `n` distinct numbers in the range `[0, n]`, ret
 
  
 
+Original
+Java
  **Example 1:** 
 
  **Input:**  nums = [3,0,1]
@@ -62,18 +64,19 @@ Given an array `nums` containing `n` distinct numbers in the range `[0, n]`, ret
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 47 MB (beats 78.07%)  
-**Submitted:** 2026-11-09T19:26:53.110Z  
+**Memory:** 46.1 MB (beats 98.95%)  
+**Submitted:** 2026-12-06T15:36:07.021Z  
 
 ```java
 class Solution {
     public int missingNumber(int[] nums) {
-        int curr = nums.length*(nums.length+1)/2;
-        int sum=0;
-        for(int i=0;i<nums.length;i++){
-            sum+=nums[i];
+        int n = nums.length;
+        int sum = n*(n+1)/2;
+        int org = 0;
+        for(int i=0;i<n;i++){
+            org+=nums[i];
         }
-        return curr-sum;
+        return sum-org;
     }
 }
 ```
