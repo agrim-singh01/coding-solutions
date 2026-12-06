@@ -35,6 +35,8 @@ If all assertions pass, then your solution will be  **accepted**.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -68,16 +70,16 @@ It does not matter what you leave beyond the returned k (hence they are undersco
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 43.4 MB (beats 60.94%)  
-**Submitted:** 2026-09-10T02:39:42.859Z  
+**Memory:** 42.9 MB (beats 79.41%)  
+**Submitted:** 2026-12-06T15:03:59.746Z  
 
 ```java
 class Solution {
     public int removeElement(int[] nums, int val) {
-        int k = 0;
-        for(int i =0;i<nums.length;i++){
-            if(nums[i] != val){
-                nums[k] = nums[i];
+        int k=0;
+        for(int i=0;i<nums.length;i++){
+            if(nums[i]!=val){
+                nums[k]=nums[i];
                 k++;
             }
         }
