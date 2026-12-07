@@ -42,9 +42,9 @@ Output: [0]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 96.88%)  
-**Memory:** 47.3 MB (beats 47.45%)  
-**Submitted:** 2026-12-07T15:13:04.464Z  
+**Runtime:** 3 ms (beats 31.98%)  
+**Memory:** 47.5 MB (beats 22.17%)  
+**Submitted:** 2026-12-07T15:19:49.933Z  
 
 ```java
 class Solution {
@@ -53,14 +53,18 @@ class Solution {
         int k = 0;
         for(int i=0;i<nums.length;i++){
             if(nums[i]!=0){
+                // nums[k]=nums[i];
+                // k++;
+                int temp = nums[k];
                 nums[k]=nums[i];
+                nums[i]=temp;
                 k++;
             }
         }
-        while(k<nums.length){
-            nums[k]=0;
-            k++;
-        }
+        // while(k<nums.length){
+        //     nums[k]=0;
+        //     k++;
+        // }
      
     }
 }
