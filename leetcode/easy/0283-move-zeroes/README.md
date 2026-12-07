@@ -10,6 +10,8 @@ Given an integer array `nums`, move all `0`'s to the end of it while maintaining
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -40,24 +42,26 @@ Output: [0]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 91.79%)  
-**Memory:** 48 MB (beats 20.18%)  
-**Submitted:** 2026-09-10T02:49:14.789Z  
+**Runtime:** 2 ms (beats 96.88%)  
+**Memory:** 47.3 MB (beats 47.45%)  
+**Submitted:** 2026-12-07T15:13:04.464Z  
 
 ```java
 class Solution {
     public void moveZeroes(int[] nums) {
+    
         int k = 0;
-       for(int i = 0;i<nums.length;i++){
-        if(nums[i] != 0){
-            nums[k] = nums[i];
+        for(int i=0;i<nums.length;i++){
+            if(nums[i]!=0){
+                nums[k]=nums[i];
+                k++;
+            }
+        }
+        while(k<nums.length){
+            nums[k]=0;
             k++;
         }
-       } 
-       while(k < nums.length){
-        nums[k] = 0;
-        k++;
-       }
+     
     }
 }
 ```
