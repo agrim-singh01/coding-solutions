@@ -58,9 +58,9 @@ Output: [1,5,1]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.3 MB  
-**Submitted:** 2026-12-08T13:36:50.817Z  
+**Runtime:** 1 ms (beats 62.62%)  
+**Memory:** 43.8 MB (beats 91.10%)  
+**Submitted:** 2026-12-08T13:36:55.901Z  
 
 ```java
 class Solution {
