@@ -59,31 +59,27 @@ Output: [1,5,1]
 
 **Language:** Java  
 **Runtime:** 1 ms (beats 62.62%)  
-**Memory:** 43.8 MB (beats 91.10%)  
-**Submitted:** 2026-12-08T13:36:55.901Z  
+**Memory:** 44.2 MB (beats 37.08%)  
+**Submitted:** 2026-12-08T16:35:12.092Z  
 
 ```java
 class Solution {
     public void nextPermutation(int[] nums) {
-        int n = nums.length;
         int pivot = -1;
-        for(int i=nums.length-2;i>=0;i--){
+        for(int i=0;i<nums.length-1;i++){
             if(nums[i]<nums[i+1]){
                 pivot=i;
-                break;
             }
         }
         if(pivot != -1){
-            for(int i=n-1;i>0;i--){
+            for(int i=nums.length-1;i>0;i--){
                 if(nums[i]>nums[pivot]){
                     swap(nums,i,pivot);
                     break;
                 }
             }
-
         }
-        reverse(nums,pivot+1,n-1);
-        
+        reverse(nums,pivot+1,nums.length-1);
     }
     private void swap(int[] nums,int left,int right){
         int temp = nums[left];
@@ -92,7 +88,7 @@ class Solution {
     }
     private void reverse(int[] nums,int left,int right){
         while(left<right){
-            int temp=nums[left];
+            int temp = nums[left];
             nums[left]=nums[right];
             nums[right]=temp;
             left++;
