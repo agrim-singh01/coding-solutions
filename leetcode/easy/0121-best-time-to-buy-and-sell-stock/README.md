@@ -12,6 +12,8 @@ Return  *the maximum profit you can achieve from this transaction*. If you canno
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -41,9 +43,9 @@ Explanation: In this case, no transactions are done and the max profit = 0.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.3 MB  
-**Submitted:** 2026-09-26T02:40:52.689Z  
+**Runtime:** 1 ms (beats 99.95%)  
+**Memory:** 93.8 MB (beats 83.91%)  
+**Submitted:** 2026-12-08T06:56:03.657Z  
 
 ```java
 class Solution {
@@ -51,11 +53,9 @@ class Solution {
         int buy = prices[0];
         int profit = 0;
         for(int i=0;i<prices.length;i++){
-            if(buy>prices[i]){
-                buy = prices[i];
-            }
+            buy = Math.min(buy,prices[i]);
             if(profit<prices[i]-buy){
-                profit =prices[i]- buy;
+                profit=prices[i]-buy;
             }
         }
         return profit;
