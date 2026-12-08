@@ -44,9 +44,9 @@ Output: 2
 ## Solution
 
 **Language:** Java  
-**Runtime:** 28 ms (beats 5.35%)  
-**Memory:** 55.2 MB (beats 82.43%)  
-**Submitted:** 2026-12-08T06:18:44.153Z  
+**Runtime:** 21 ms (beats 9.89%)  
+**Memory:** 55.9 MB (beats 74.55%)  
+**Submitted:** 2026-12-08T06:22:02.241Z  
 
 ```java
 class Solution {
@@ -54,14 +54,19 @@ class Solution {
         HashMap<Integer,Integer> map = new HashMap<>();
         int comp = nums.length/2;
         for(int num : nums){
-            if(map.containsKey(num)){
-                map.put(num,map.getOrDefault(num,0)+1);
-            }else {
-                map.put(num, 1);
-            }
-            if(map.get(num) > comp){
+            // if(map.containsKey(num)){
+            //     map.put(num,map.getOrDefault(num,0)+1);
+            // }else {
+            //     map.put(num, 1);
+            // }
+        //     if(map.get(num) > comp){
+        //     return num;
+        // }
+        int count = map.getOrDefault(num,0)+1;
+        if(count>comp){
             return num;
         }
+        map.put(num,count);
         }
         return -1;
     }
