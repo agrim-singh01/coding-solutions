@@ -1,25 +1,18 @@
 class Solution {
     public List<Integer> majorityElement(int[] nums) {
-        ArrayList<Integer> list = new ArrayList<>();
-        
         int comp = nums.length/3;
-       
-        
+        HashMap<Integer,Integer> map = new HashMap<>();
+        ArrayList<Integer> list = new ArrayList<>();
         for(int i=0;i<nums.length;i++){
-            int count = 0;
             if(list.contains(nums[i])){
-               continue;
+                continue;
             }
-            for(int j=i;j<nums.length;j++){
-                if(nums[i]==nums[j]){
-                    count++;
-                }
-            }
+            int count = map.getOrDefault(nums[i],0)+1;
+            map.put(nums[i],count);
             if(count>comp){
                 list.add(nums[i]);
             }
         }
-        
         return list;
     }
 }
