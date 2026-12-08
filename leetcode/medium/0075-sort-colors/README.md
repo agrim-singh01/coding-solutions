@@ -49,22 +49,31 @@ The array has one each of 0, 1, and 2, arranged in-place in the order 0, 1, 2.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 6.70%)  
-**Memory:** 42.7 MB (beats 93.79%)  
-**Submitted:** 2026-11-17T14:54:11.482Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 42.9 MB (beats 76.61%)  
+**Submitted:** 2026-12-08T06:00:37.623Z  
 
 ```java
 class Solution {
     public void sortColors(int[] nums) {
-    for(int i=0;i<nums.length;i++){
-        for(int j=0;j<nums.length-i-1;j++){
-            if(nums[j]>nums[j+1]){
-            int temp = nums[j];
-            nums[j] = nums[j+1];
-            nums[j+1]=temp;
-            }
+        int low=0,mid=0,high=nums.length-1;
+        while(mid<=high){
+        if(nums[mid]==0){
+            swap(nums,low,mid);
+            low++;
+            mid++;
+        }else if(nums[mid]==1){
+            mid++;
+        }else if(nums[mid]==2){
+            swap(nums,high,mid);
+            high--;
+        }
         }
     }
+    private void swap(int[] nums,int low,int mid){
+            int temp = nums[mid];
+            nums[mid]=nums[low];
+            nums[low]=temp;
     }
 }
 ```
