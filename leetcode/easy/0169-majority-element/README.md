@@ -44,26 +44,26 @@ Output: 2
 ## Solution
 
 **Language:** Java  
-**Runtime:** 27 ms (beats 5.35%)  
-**Memory:** 54.9 MB (beats 88.25%)  
-**Submitted:** 2026-12-08T14:45:05.297Z  
+**Runtime:** 2 ms (beats 94.32%)  
+**Memory:** 62.5 MB (beats 61.31%)  
+**Submitted:** 2026-12-08T14:50:16.489Z  
 
 ```java
 class Solution {
     public int majorityElement(int[] nums) {
-        int comp = nums.length/2;
-        HashMap<Integer,Integer> map = new HashMap<>();
+        int candiate = 0;
+        int count = 0;
         for(int i=0;i<nums.length;i++){
-            if(map.containsKey(nums[i])){
-                map.put(nums[i],map.getOrDefault(nums[i],0)+1);
-            }else{
-                map.put(nums[i],1);
+            if(count==0){
+                candiate=nums[i];
             }
-            if(map.get(nums[i]) > comp){
-                return nums[i];
+            if(nums[i] == candiate){
+                count++;
+            }else{
+                count--;
             }
         }
-        return -1;
+        return candiate;
     }
 }
 ```
