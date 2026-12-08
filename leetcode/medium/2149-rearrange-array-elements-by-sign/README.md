@@ -58,8 +58,8 @@ It is not required to do the modifications in-place.
 
 **Language:** Java  
 **Runtime:** 4 ms (beats 66.47%)  
-**Memory:** 174.7 MB (beats 79.43%)  
-**Submitted:** 2026-12-08T07:45:17.950Z  
+**Memory:** 175 MB (beats 60.88%)  
+**Submitted:** 2026-12-08T16:28:19.859Z  
 
 ```java
 class Solution {
@@ -67,7 +67,7 @@ class Solution {
         int[] result = new int[nums.length];
         int i=0;
         int j=1;
-        for(int k=0;k<result.length;k++){
+        for(int k=0;k<nums.length;k++){
             if(nums[k]>0){
                 result[i]=nums[k];
                 i+=2;
