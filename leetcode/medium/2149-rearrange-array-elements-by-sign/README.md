@@ -57,30 +57,26 @@ It is not required to do the modifications in-place.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 10 ms (beats 8.44%)  
-**Memory:** 172.3 MB (beats 90.50%)  
-**Submitted:** 2026-12-08T07:24:20.878Z  
+**Runtime:** 4 ms (beats 66.47%)  
+**Memory:** 174.7 MB (beats 79.43%)  
+**Submitted:** 2026-12-08T07:45:17.950Z  
 
 ```java
 class Solution {
     public int[] rearrangeArray(int[] nums) {
-        ArrayList<Integer> list1 = new ArrayList<>();
-        ArrayList<Integer> list2 = new ArrayList<>();
-        for(int i=0;i<nums.length;i++){
-            if(nums[i] > 0){
-                list1.add(nums[i]);
+        int[] result = new int[nums.length];
+        int i=0;
+        int j=1;
+        for(int k=0;k<result.length;k++){
+            if(nums[k]>0){
+                result[i]=nums[k];
+                i+=2;
             }else{
-                list2.add(nums[i]);
+                result[j]=nums[k];
+                j+=2;
             }
         }
-            int[] result = new int[nums.length];
-            for(int i=0;i<list1.size();i++){
-                result[i*2]=list1.get(i);
-                result[i*2+1]=list2.get(i);
-            }
-           
-            return result;
-
+        return result;
     }
 }
 ```
