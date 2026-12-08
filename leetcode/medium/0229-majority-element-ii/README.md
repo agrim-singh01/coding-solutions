@@ -48,26 +48,48 @@ Output: [1,2]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 16 ms (beats 21.06%)  
-**Memory:** 52.6 MB (beats 20.46%)  
-**Submitted:** 2026-12-08T18:07:39.123Z  
+**Runtime:** 2 ms (beats 99.91%)  
+**Memory:** 51.8 MB (beats 74.42%)  
+**Submitted:** 2026-12-08T18:47:35.347Z  
 
 ```java
 class Solution {
     public List<Integer> majorityElement(int[] nums) {
-        int comp = nums.length/3;
-        HashMap<Integer,Integer> map = new HashMap<>();
         ArrayList<Integer> list = new ArrayList<>();
-        for(int i=0;i<nums.length;i++){
-            if(list.contains(nums[i])){
-                continue;
-            }
-            int count = map.getOrDefault(nums[i],0)+1;
-            map.put(nums[i],count);
-            if(count>comp){
-                list.add(nums[i]);
+        int c1=0,c2=0,co1=0,co2=0;
+        for(int num : nums){
+            if(num == c1){
+                co1++;
+            }else if(num == c2){
+                co2++;
+            }else if(co1 == 0){
+                c1=num;
+                co1=1;
+            }else if(co2 == 0){
+                c2 = num;
+                co2 = 1;
+            }else{
+                co1--;
+                co2--;
             }
         }
+        co1=0;co2=0;
+        for(int num : nums){
+           
+            if(c1 == num){
+                co1++;
+            }
+             if(c2 == num){
+                co2++;
+            }
+           
+        }
+         if(co1>nums.length/3){
+                list.add(c1);
+            }
+             if(co2>nums.length/3 && c1 != c2){
+                list.add(c2);
+            }
         return list;
     }
 }
