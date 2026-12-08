@@ -48,33 +48,26 @@ Output: [1,2]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 481 ms (beats 5.01%)  
-**Memory:** 52 MB (beats 66.70%)  
-**Submitted:** 2026-12-08T17:47:54.426Z  
+**Runtime:** 16 ms (beats 21.06%)  
+**Memory:** 52.6 MB (beats 20.46%)  
+**Submitted:** 2026-12-08T18:07:39.123Z  
 
 ```java
 class Solution {
     public List<Integer> majorityElement(int[] nums) {
-        ArrayList<Integer> list = new ArrayList<>();
-        
         int comp = nums.length/3;
-       
-        
+        HashMap<Integer,Integer> map = new HashMap<>();
+        ArrayList<Integer> list = new ArrayList<>();
         for(int i=0;i<nums.length;i++){
-            int count = 0;
             if(list.contains(nums[i])){
-               continue;
+                continue;
             }
-            for(int j=i;j<nums.length;j++){
-                if(nums[i]==nums[j]){
-                    count++;
-                }
-            }
+            int count = map.getOrDefault(nums[i],0)+1;
+            map.put(nums[i],count);
             if(count>comp){
                 list.add(nums[i]);
             }
         }
-        
         return list;
     }
 }
