@@ -59,40 +59,36 @@ Output: [1,5,1]
 
 **Language:** Java  
 **Runtime:** 0 ms  
-**Memory:** 42.4 MB  
-**Submitted:** 2026-12-08T12:58:50.238Z  
+**Memory:** 42.3 MB  
+**Submitted:** 2026-12-08T13:36:50.817Z  
 
 ```java
 class Solution {
     public void nextPermutation(int[] nums) {
-      int pivot = 0,sum=0,left=0;
-      for(int num : nums){
-        sum+=num;
-      }
-      for(int i=0;i<nums.length;i++){
-        int right=0;
-        right=sum-left-nums[i];
-        if(left==right){
-            pivot=i;
-        }
-        left+=nums[i];
-        for(int j=nums.length-1;j>pivot;j--){
-            if(nums[pivot]<nums[j]){
-                swap(nums,pivot,j);
+        int n = nums.length;
+        int pivot = -1;
+        for(int i=nums.length-2;i>=0;i--){
+            if(nums[i]<nums[i+1]){
+                pivot=i;
                 break;
-            }int lefts=j+1;
-        int rights=nums.length-1;
-        reverse(nums,lefts,rights);
+            }
         }
-        
+        if(pivot != -1){
+            for(int i=n-1;i>0;i--){
+                if(nums[i]>nums[pivot]){
+                    swap(nums,i,pivot);
+                    break;
+                }
+            }
 
-      }
+        }
+        reverse(nums,pivot+1,n-1);
         
     }
-    private void swap(int[] nums,int pivot,int sec){
-        int temp = nums[pivot];
-        nums[pivot]=nums[sec];
-        nums[sec]=temp;
+    private void swap(int[] nums,int left,int right){
+        int temp = nums[left];
+        nums[left]=nums[right];
+        nums[right]=temp;
     }
     private void reverse(int[] nums,int left,int right){
         while(left<right){
