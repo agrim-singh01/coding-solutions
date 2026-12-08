@@ -50,30 +50,30 @@ The array has one each of 0, 1, and 2, arranged in-place in the order 0, 1, 2.
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 42.9 MB (beats 76.61%)  
-**Submitted:** 2026-12-08T06:00:37.623Z  
+**Memory:** 42.8 MB (beats 87.47%)  
+**Submitted:** 2026-12-08T14:19:46.411Z  
 
 ```java
 class Solution {
     public void sortColors(int[] nums) {
         int low=0,mid=0,high=nums.length-1;
         while(mid<=high){
-        if(nums[mid]==0){
-            swap(nums,low,mid);
-            low++;
-            mid++;
-        }else if(nums[mid]==1){
-            mid++;
-        }else if(nums[mid]==2){
-            swap(nums,high,mid);
-            high--;
-        }
+            if(nums[mid]==0){
+                swap(nums,low,mid);
+                low++;
+                mid++;
+            }else if(nums[mid]==1){
+                mid++;
+            }else{
+                swap(nums,high,mid);
+                high--;
+            }
         }
     }
-    private void swap(int[] nums,int low,int mid){
-            int temp = nums[mid];
-            nums[mid]=nums[low];
-            nums[low]=temp;
+    private void swap(int[] nums,int left,int right){
+        int temp=nums[left];
+        nums[left]=nums[right];
+        nums[right]=temp;
     }
 }
 ```
