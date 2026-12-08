@@ -44,16 +44,15 @@ Explanation: In this case, no transactions are done and the max profit = 0.
 
 **Language:** Java  
 **Runtime:** 1 ms (beats 99.95%)  
-**Memory:** 93.8 MB (beats 83.91%)  
-**Submitted:** 2026-12-08T06:56:03.657Z  
+**Memory:** 93.8 MB (beats 72.21%)  
+**Submitted:** 2026-12-08T15:34:03.983Z  
 
 ```java
 class Solution {
     public int maxProfit(int[] prices) {
-        int buy = prices[0];
-        int profit = 0;
+        int buy=prices[0],profit=0;
         for(int i=0;i<prices.length;i++){
-            buy = Math.min(buy,prices[i]);
+            buy = Math.min(prices[i],buy);
             if(profit<prices[i]-buy){
                 profit=prices[i]-buy;
             }
