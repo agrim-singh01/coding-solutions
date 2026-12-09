@@ -57,26 +57,27 @@ It is not required to do the modifications in-place.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 4 ms (beats 66.47%)  
-**Memory:** 175 MB (beats 60.88%)  
-**Submitted:** 2026-12-08T16:28:19.859Z  
+**Runtime:** 3 ms (beats 100.00%)  
+**Memory:** 174.8 MB (beats 76.13%)  
+**Submitted:** 2026-12-09T10:20:38.871Z  
 
 ```java
 class Solution {
     public int[] rearrangeArray(int[] nums) {
         int[] result = new int[nums.length];
-        int i=0;
-        int j=1;
-        for(int k=0;k<nums.length;k++){
-            if(nums[k]>0){
-                result[i]=nums[k];
-                i+=2;
-            }else{
-                result[j]=nums[k];
-                j+=2;
-            }
-        }
-        return result;
+        int a = 0;
+        int b = 1;
+         for(int i=0;i<nums.length;i++){
+             if(nums[i]>0){
+                 result[a]=nums[i];
+                 a+=2;
+             }else{
+                 result[b]=nums[i];
+                 b+=2;
+             }
+         }
+         return result;
+        
     }
 }
 ```
