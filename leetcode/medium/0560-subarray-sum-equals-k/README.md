@@ -39,9 +39,9 @@ Output: 2
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.2 MB  
-**Submitted:** 2026-12-10T18:37:21.258Z  
+**Runtime:** 25 ms (beats 67.92%)  
+**Memory:** 48.2 MB (beats 68.20%)  
+**Submitted:** 2026-12-10T18:51:41.489Z  
 
 ```java
 class Solution {
@@ -57,9 +57,9 @@ class Solution {
             if(map.containsKey(target)){
                 count+=map.get(target);
             }
-            if(!map.containsKey(sum)){
-                map.put(sum,i);
-            }
+           
+                map.put(sum,map.getOrDefault(sum,0)+1);
+            
         }
         return count;
     }
