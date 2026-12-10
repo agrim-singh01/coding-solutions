@@ -11,9 +11,9 @@ class Solution {
             if(map.containsKey(target)){
                 count+=map.get(target);
             }
-            if(!map.containsKey(sum)){
-                map.put(sum,i);
-            }
+           
+                map.put(sum,map.getOrDefault(sum,0)+1);
+            
         }
         return count;
     }
