@@ -39,24 +39,24 @@ Output: 2
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1702 ms (beats 5.09%)  
-**Memory:** 48.2 MB (beats 63.09%)  
-**Submitted:** 2026-12-06T16:00:32.391Z  
+**Runtime:** 1782 ms (beats 5.12%)  
+**Memory:** 48.1 MB (beats 68.20%)  
+**Submitted:** 2026-12-10T16:56:01.573Z  
 
 ```java
 class Solution {
     public int subarraySum(int[] nums, int k) {
-        int count=0;
+       int con=0;
         for(int i=0;i<nums.length;i++){
-            int curr = 0;
+            int count=0;
             for(int j=i;j<nums.length;j++){
-                curr+=nums[j];
-                if(curr==k){
-                    count++;
+                count+=nums[j];
+                if(count==k){
+                    con++;
                 }
             }
         }
-        return count;
+        return con;
     }
 }
 ```
