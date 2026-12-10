@@ -31,22 +31,47 @@ Explanation: Distinct elements including both the arrays are: 1 2.
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-10T16:15:23.999Z  
+**Submitted:** 2026-12-10T16:34:36.559Z  
 
 ```java
 class Solution {
     public static ArrayList<Integer> findUnion(int a[], int b[]) {
-        Set<Integer> set = new HashSet<>();
-        for(int num : a){
-            set.add(num);
-        }
-        for(int num : b){
-                set.add(num);
-            }
+        ArrayList<Integer> list = new ArrayList<>();
+       int i=0;
+       int j=0;
+       int m = a.length;
+       int n = b.length;
+       while(i<m && j<n){
+           if(a[i]<=b[j]){
+               if(list.isEmpty() || (list.get(list.size()-1)!=a[i])){
+                   list.add(a[i]);
+                  
+               }
+               i++;
+           }else{
+               if(list.isEmpty() || (list.get(list.size()-1)!=b[j])){
+                   list.add(b[j]);
+                  
+               }
+               j++;
+           }
+       }
+       while(i<m){
+            if(list.isEmpty() || (list.get(list.size()-1)!=a[i])){
+                   list.add(a[i]);
+                   
+               }
+               i++;
+       }
+       while(j<n){
+            if(list.isEmpty() || (list.get(list.size()-1)!=b[j])){
+                   list.add(b[j]);
+                  
+               }
+               j++;
+       }
+       return list;
         
-        ArrayList<Integer> res = new ArrayList<>(set);
-        Collections.sort(res);
-        return res;
     }
 }
 
