@@ -52,20 +52,17 @@ Explanation: The subarray [5,4,-1,7,8] has the largest sum 23.
 
 **Language:** Java  
 **Runtime:** 1 ms (beats 100.00%)  
-**Memory:** 76.7 MB (beats 64.45%)  
-**Submitted:** 2026-12-11T18:13:33.478Z  
+**Memory:** 76.7 MB (beats 62.98%)  
+**Submitted:** 2026-12-12T06:35:54.021Z  
 
 ```java
 class Solution {
     public int maxSubArray(int[] nums) {
-        int curr = 0;
-        int max = Integer.MIN_VALUE;
-
-        for(int i=0;i<nums.length;i++){
-          curr =  Math.max(nums[i],(curr+nums[i]));
-          if(max<curr){
-            max=curr;
-          }
+        int max = nums[0];
+        int curr = nums[0];
+        for(int i=1;i<nums.length;i++){
+            curr=Math.max(nums[i],curr+nums[i]);
+            max=Math.max(curr,max);
         }
         return max;
     }
