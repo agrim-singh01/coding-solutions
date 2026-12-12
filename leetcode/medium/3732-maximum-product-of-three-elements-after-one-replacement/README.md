@@ -60,26 +60,25 @@ There is no way to replace an element with another integer and not have a 0 in t
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 41.7 MB  
-**Submitted:** 2026-12-12T04:38:50.023Z  
+**Runtime:** 6 ms (beats 72.73%)  
+**Memory:** 96.8 MB (beats 23.64%)  
+**Submitted:** 2026-12-12T05:26:47.190Z  
 
 ```java
 class Solution {
     public long maxProduct(int[] nums) {
-        int num = 10*10*10*10*10;
-        int max=nums[0];
+        long largest = -1;
+        long secondLargest = -1;
         for(int i=0;i<nums.length;i++){
-            if(max<nums[i]){
-                max=nums[i];
+            long num = Math.abs((long) nums[i]);
+            if(largest<num){
+                secondLargest=largest;
+                largest=num;
+            } else if(secondLargest < num){
+                secondLargest=num;
             }
         }
-        if(max>0){
-            return max*(-num);
-        }else{
-            return max*(num);
-        }
-      //  return num;
+        return largest*secondLargest*100000L;
     }
 }
 ```
