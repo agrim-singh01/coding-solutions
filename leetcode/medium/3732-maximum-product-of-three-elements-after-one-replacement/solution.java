@@ -1,17 +1,16 @@
 class Solution {
     public long maxProduct(int[] nums) {
-        int num = 10*10*10*10*10;
-        int max=nums[0];
+        long largest = -1;
+        long secondLargest = -1;
         for(int i=0;i<nums.length;i++){
-            if(max<nums[i]){
-                max=nums[i];
+            long num = Math.abs((long) nums[i]);
+            if(largest<num){
+                secondLargest=largest;
+                largest=num;
+            } else if(secondLargest < num){
+                secondLargest=num;
             }
         }
-        if(max>0){
-            return max*(-num);
-        }else{
-            return max*(num);
-        }
-      //  return num;
+        return largest*secondLargest*100000L;
     }
 }
