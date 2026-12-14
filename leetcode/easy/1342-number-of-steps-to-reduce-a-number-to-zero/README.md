@@ -58,24 +58,22 @@ Output: 12
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 41.8 MB (beats 17.26%)  
-**Submitted:** 2026-12-14T05:51:33.745Z  
+**Memory:** 41.8 MB (beats 32.52%)  
+**Submitted:** 2026-12-14T05:57:44.087Z  
 
 ```java
 class Solution {
     public int numberOfSteps(int num) {
-        int steps = 0;
-        
-        while (num > 0) {
-            if (num % 2 == 0) {
-                num = num / 2;
-            } else {
-                num = num - 1;
-            }
-            steps++;
+        return check(num);
+    }
+    private int check(int num){
+        if(num == 0) return 0;
+        if(num % 2 ==0){
+            return 1+check(num/2);
+        }else{
+            return 1+check(num-1);
         }
-        
-        return steps;
+
     }
 }
 
