@@ -33,28 +33,31 @@ Explanation: The character 'a' appears in only one group, so no character appear
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T05:24:44.699Z  
+**Submitted:** 2026-12-14T05:44:01.370Z  
 
 ```java
 class Solution {
     int getCount(String s, int k) {
        int[] count = new int[26];
-              for(int i=0;i<s.length();i++){
-            if (i == 0 || s.charAt(i) != s.charAt(i - 1)) {
+           
+            solve(s,0,count);
+            int result = 0;
+                    for (int freq : count) {
+                        if (freq == k) {
+                            result++;
+                        }
+                    }
+                    return result;
+    }
+    private void solve(String s,int i,int[] count){
+        if (i == s.length()) {
+                   return;
+               }
+        if (i == 0 || s.charAt(i) != s.charAt(i - 1)) {
                 char ch = s.charAt(i);
                 count[ch - 'a']++;
              }
-              }
-              int co=0;
-              
-              for(int i=0;i<count.length;i++){
-                  if(count[i]==k){
-                      co++;
-                  }
-              }
-              return co;
-              
-        
+             solve(s,i+1,count);
     }
 }
 ```
