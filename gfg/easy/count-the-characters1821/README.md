@@ -33,7 +33,7 @@ Explanation: The character 'a' appears in only one group, so no character appear
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T05:44:01.370Z  
+**Submitted:** 2026-12-14T05:44:42.194Z  
 
 ```java
 class Solution {
@@ -42,8 +42,8 @@ class Solution {
            
             solve(s,0,count);
             int result = 0;
-                    for (int freq : count) {
-                        if (freq == k) {
+                    for (int i=0;i<count.length;i++) {
+                        if (count[i] == k) {
                             result++;
                         }
                     }
