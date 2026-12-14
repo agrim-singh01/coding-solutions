@@ -4,8 +4,8 @@ class Solution {
            
             solve(s,0,count);
             int result = 0;
-                    for (int freq : count) {
-                        if (freq == k) {
+                    for (int i=0;i<count.length;i++) {
+                        if (count[i] == k) {
                             result++;
                         }
                     }
