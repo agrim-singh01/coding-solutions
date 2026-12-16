@@ -49,27 +49,16 @@ Output: true
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 41.2 MB  
-**Submitted:** 2026-12-16T03:59:20.729Z  
+**Runtime:** 1 ms (beats 100.00%)  
+**Memory:** 41.9 MB (beats 71.10%)  
+**Submitted:** 2026-12-16T04:00:37.946Z  
 
 ```java
 class Solution {
-    public boolean isPowerOfTwo(int n) {
-        return power(n);
-    }
-
-    private boolean power(int n) {
-        if (n < 1) {
-            return false;
-        }
-        if (n == 1) {
-            return true;
-        }
-        if (n % 2 != 0) {
-            return false;
-        }
-        return power(n / 2);
+    public boolean isPowerOfFour(int n) {
+        if (n == 1) return true;
+        if (n <= 0 || n % 4 != 0) return false;
+        return isPowerOfFour(n / 4);
     }
 }
 
