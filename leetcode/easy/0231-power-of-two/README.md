@@ -53,18 +53,25 @@ Output: false
 **Language:** Java  
 **Runtime:** 2 ms (beats 60.78%)  
 **Memory:** 41.9 MB (beats 86.57%)  
-**Submitted:** 2026-12-16T03:36:26.785Z  
+**Submitted:** 2026-12-16T03:40:34.667Z  
 
 ```java
 class Solution {
     public boolean isPowerOfTwo(int n) {
-        if (n <= 0) {
+        return power(n);
+    }
+
+    private boolean power(int n) {
+        if (n < 1) {
             return false;
         }
-        while (n % 2 == 0) {
-            n /= 2;
+        if (n == 1) {
+            return true;
         }
-        return n == 1;
+        if (n % 2 != 0) {
+            return false;
+        }
+        return power(n / 2);
     }
 }
 
