@@ -59,50 +59,59 @@ Explanation: No even integers can be formed using the given digits.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 68 ms (beats 57.31%)  
-**Memory:** 44.8 MB (beats 98.78%)  
-**Submitted:** 2026-12-17T04:53:46.845Z  
+**Runtime:** 662 ms (beats 24.84%)  
+**Memory:** 46.8 MB (beats 25.33%)  
+**Submitted:** 2026-12-17T04:55:04.125Z  
 
 ```java
+
+import java.util.*;
+
 class Solution {
     public int[] findEvenNumbers(int[] digits) {
-        boolean[] tf = new boolean[900];
-        int count = 0;
+
+        Set<Integer> set = new TreeSet<>();
 
         for (int i = 0; i < digits.length; i++) {
-            if (digits[i] == 0) {
-                continue;
-            }
+
             for (int j = 0; j < digits.length; j++) {
-                if (i == j) {
-                    continue;
-                }
+
                 for (int k = 0; k < digits.length; k++) {
-                    if (i == k || j == k || digits[k] % 2 != 0) {
+
+                    // Same index cannot be used twice
+                    if (i == j || j == k || i == k) {
                         continue;
                     }
-                    
-                    int num = digits[i] * 100 + digits[j] * 10 + digits[k];
-                    if (!tf[num - 100]) {
-                        tf[num - 100] = true;
-                        count++;
+
+                    // First digit cannot be zero
+                    if (digits[i] == 0) {
+                        continue;
                     }
+
+                    // Last digit must be even
+                    if (digits[k] % 2 != 0) {
+                        continue;
+                    }
+
+                    int num = digits[i] * 100
+                            + digits[j] * 10
+                            + digits[k];
+
+                    set.add(num);
                 }
             }
         }
 
-        int[] result = new int[count];
-        int idx = 0;
-        for (int i = 0; i < 900; i++) {
-            if (tf[i]) {
-                result[idx++] = i + 100;
-            }
+        int[] ans = new int[set.size()];
+        int index = 0;
+
+        for (int num : set) {
+            ans[index++] = num;
         }
 
-        return result;
+        return ans;
     }
 }
-
 ```
 
 ---
