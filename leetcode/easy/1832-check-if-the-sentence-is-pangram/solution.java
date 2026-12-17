@@ -1,16 +1,15 @@
 class Solution {
     public boolean checkIfPangram(String sentence) {
-        boolean[] size = new boolean[26];
-        for(int i= 0;i<sentence.length();i++){
-            char ch = sentence.charAt(i);
-            int character = ch - 'a';
-            size[character] = true;
+        if(sentence.length()<26){
+            return false;
         }
-        for(int i=0;i<26;i++){
-            if(size[i] == false){
-return false;
-            }
+        Set<Character> set = new HashSet<>();
+        for(char num : sentence.toCharArray()){
+            set.add(num);
         }
-        return true;
+        if(set.size()==26){
+            return true;
+        }
+        return false;
     }
 }
