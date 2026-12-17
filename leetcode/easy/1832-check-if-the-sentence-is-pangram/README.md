@@ -4,12 +4,14 @@
 
 ## Problem
 
-A  **pangram**  is a sentence where every letter of the English alphabet appears at least once.
+A **pangram** is a sentence where every letter of the English alphabet appears at least once.
 
-Given a string `sentence` containing only lowercase English letters, return `true` *if* `sentence` *is a  **pangram**, or* `false` *otherwise.* 
+Given a string `sentence` containing only lowercase English letters, return `true` *if* `sentence` *is a **pangram**, or* `false` *otherwise.* 
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -31,31 +33,30 @@ Output: false
 
  **Constraints:** 
 
-- 1 <= sentence.length <= 1000
-- sentence consists of lowercase English letters.
+- `1 <= sentence.length <= 1000`
+- `sentence` consists of lowercase English letters.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 62.89%)  
-**Memory:** 43 MB (beats 33.56%)  
-**Submitted:** 2026-09-09T20:22:39.249Z  
+**Runtime:** 3 ms (beats 39.52%)  
+**Memory:** 42.7 MB (beats 9.35%)  
+**Submitted:** 2026-12-17T03:36:23.352Z  
 
 ```java
 class Solution {
     public boolean checkIfPangram(String sentence) {
-        boolean[] size = new boolean[26];
-        for(int i= 0;i<sentence.length();i++){
-            char ch = sentence.charAt(i);
-            int character = ch - 'a';
-            size[character] = true;
+        if(sentence.length()<26){
+            return false;
         }
-        for(int i=0;i<26;i++){
-            if(size[i] == false){
-return false;
-            }
+        Set<Character> set = new HashSet<>();
+        for(char num : sentence.toCharArray()){
+            set.add(num);
         }
-        return true;
+        if(set.size()==26){
+            return true;
+        }
+        return false;
     }
 }
 ```
