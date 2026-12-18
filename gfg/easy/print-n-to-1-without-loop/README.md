@@ -21,22 +21,24 @@ Explanation: The numbers from 3 to 1 are printed in decreasing order
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0.21 s  
+**Runtime:** 0.19 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-18T12:21:51.536Z  
+**Submitted:** 2026-12-18T12:42:37.349Z  
 
 ```java
 class Solution {
     public void printNos(int n) {
-      print(n,n);
+        if(n==0) return;
+        System.out.print(n+" ");
+      printNos(n-1);
     }
-    private void print(int i,int n){
-        if(i==0){
-            return;
-        }
-        System.out.print(i+" ");
-        print(i-1,n);
-    }
+    // private void print(int i,int n){
+    //     if(i==0){
+    //         return;
+    //     }
+    //     System.out.print(i+" ");
+    //     print(i-1,n);
+    // }
 }
 ```
 
