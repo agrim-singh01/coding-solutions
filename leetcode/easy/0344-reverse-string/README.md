@@ -32,29 +32,30 @@ Output: ["h","a","n","n","a","H"]
 
  **Constraints:** 
 
-- 1 <= s.length <= 105
-- s[i] is a printable ascii character.
+- `1 <= s.length <= 105`
+- `s[i]` is a printable ascii character.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 49.07%)  
-**Memory:** 47 MB (beats 99.79%)  
-**Submitted:** 2026-11-12T20:27:03.219Z  
+**Runtime:** 2 ms (beats 11.25%)  
+**Memory:** 48.5 MB (beats 8.47%)  
+**Submitted:** 2026-12-18T15:38:42.464Z  
 
 ```java
 class Solution {
     public void reverseString(char[] s) {
-        int left = 0;
-        int right = s.length-1;
-
-        while(left<right){
-            char temp = s[left];
-            s[left] = s[right];
-            s[right] = temp;
-            left++;
-            right--;
+        reverse(s,0,s.length-1);
+    }
+    private void reverse(char[] s,int i,int j){
+        if(i>=j){
+            return;
         }
+        char temp = s[i];
+        s[i]=s[j];
+        s[j]=temp;
+
+        reverse(s,i+1,j-1);
     }
 }
 ```
