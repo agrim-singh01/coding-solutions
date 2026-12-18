@@ -4,7 +4,7 @@
 
 ## Problem
 
-The  **Fibonacci numbers**, commonly denoted `F(n)` form a sequence, called the  **Fibonacci sequence**, such that each number is the sum of the two preceding ones, starting from `0` and `1`. That is,
+The **Fibonacci numbers**, commonly denoted `F(n)` form a sequence, called the **Fibonacci sequence**, such that each number is the sum of the two preceding ones, starting from `0` and `1`. That is,
 
 ```
 F(0) = 0, F(1) = 1
@@ -49,32 +49,26 @@ Explanation: F(4) = F(3) + F(2) = 2 + 1 = 3.
 
  **Constraints:** 
 
-- 0 <= n <= 30
+- `0 <= n <= 30`
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 41.6 MB (beats 38.99%)  
-**Submitted:** 2026-12-10T05:09:15.512Z  
+**Runtime:** 9 ms (beats 37.17%)  
+**Memory:** 41.9 MB (beats 7.22%)  
+**Submitted:** 2026-12-18T19:40:03.476Z  
 
 ```java
 class Solution {
     public int fib(int n) {
-        if(n == 0){
-            return 0;
+        return fibo(n);
+    }
+    private int fibo(int n){
+        if(n<=1){
+            return n;
         }
-        if(n==1){
-            return 1;
-        }
-        int a= 0;
-        int b = 1;
-        for(int i=2;i<=n;i++){
-            int next = a+ b;
-            a= b;
-            b=next;
-        }
-        return b;
+        //base case
+        return fibo(n-1)+fibo(n-2);
     }
 }
 ```
