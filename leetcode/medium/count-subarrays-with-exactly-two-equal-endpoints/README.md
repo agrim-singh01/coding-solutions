@@ -59,13 +59,13 @@ There are no valid subarrays.
 
 **Language:** Java  
 **Runtime:** 0 ms  
-**Memory:** 41.6 MB  
-**Submitted:** 2026-12-19T15:28:49.946Z  
+**Memory:** 42.3 MB  
+**Submitted:** 2026-12-19T15:29:56.988Z  
 
 ```java
 class Solution {
     public int countSubarrays(int[] nums) {
-        int count = 0;
+        int count = 1;
         for(int i=0;i<nums.length;i++){
             for(int j=i+1;j<nums.length;j++){
                 if(nums[i] == nums[j]){
