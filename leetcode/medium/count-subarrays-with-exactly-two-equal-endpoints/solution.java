@@ -13,6 +13,6 @@ class Solution {
                 }
             }
         }
-        return sub;
+        return count;
     }
 }
