@@ -59,8 +59,8 @@ There are no valid subarrays.
 
 **Language:** Java  
 **Runtime:** 0 ms  
-**Memory:** 42 MB  
-**Submitted:** 2026-12-19T15:31:05.623Z  
+**Memory:** 41.8 MB  
+**Submitted:** 2026-12-19T15:30:11.224Z  
 
 ```java
 class Solution {
@@ -78,7 +78,7 @@ class Solution {
                 }
             }
         }
-        return sub;
+        return count;
     }
 }
 ```
