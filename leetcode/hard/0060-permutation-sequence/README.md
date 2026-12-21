@@ -55,34 +55,43 @@ Output: "123"
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 17.22%)  
-**Memory:** 42.4 MB (beats 51.55%)  
-**Submitted:** 2026-12-21T02:57:57.354Z  
+**Runtime:** 2 ms (beats 63.09%)  
+**Memory:** 42.4 MB (beats 35.03%)  
+**Submitted:** 2026-12-21T03:05:01.773Z  
 
 ```java
+import java.util.ArrayList;
+import java.util.List;
+
 class Solution {
     public String getPermutation(int n, int k) {
-        ArrayList<Integer> nums = new ArrayList<>();
+        List<Integer> arr = new ArrayList<>();
         int fact = 1;
-
+        
+        // Build the list [1, 2, ..., n] and compute (n - 1)!
         for (int i = 1; i < n; i++) {
             fact *= i;
-            nums.add(i);
+            arr.add(i);
         }
-        nums.add(n);
-
-        return helper(nums, k - 1, fact);
-    }
-
-    private String helper(ArrayList<Integer> nums, int k, int fact) {
-        if (nums.size() == 1) {
-            return String.valueOf(nums.get(0));
+        arr.add(n);
+        
+        StringBuilder ans = new StringBuilder();
+        k = k - 1; // Convert to 0-based indexing
+        
+        while (true) {
+            int index = k / fact;
+            ans.append(arr.get(index));
+            arr.remove(index);
+            
+            if (arr.isEmpty()) {
+                break;
+            }
+            
+            k = k % fact;
+            fact = fact / arr.size();
         }
-
-        int idx = k / fact;
-        int picked = nums.remove(idx);
-
-        return picked + helper(nums, k % fact, fact / nums.size());
+        
+        return ans.toString();
     }
 }
 
