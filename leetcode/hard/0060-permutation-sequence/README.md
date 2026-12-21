@@ -56,42 +56,41 @@ Output: "123"
 
 **Language:** Java  
 **Runtime:** 2 ms (beats 63.09%)  
-**Memory:** 42.4 MB (beats 35.03%)  
-**Submitted:** 2026-12-21T03:05:01.773Z  
+**Memory:** 42.7 MB (beats 7.95%)  
+**Submitted:** 2026-12-21T03:14:27.985Z  
 
 ```java
-import java.util.ArrayList;
-import java.util.List;
-
 class Solution {
+    String ans = "";
+
     public String getPermutation(int n, int k) {
-        List<Integer> arr = new ArrayList<>();
+        ArrayList<Integer> arr = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            arr.add(i + 1);
+        }
+
         int fact = 1;
-        
-        // Build the list [1, 2, ..., n] and compute (n - 1)!
         for (int i = 1; i < n; i++) {
             fact *= i;
-            arr.add(i);
         }
-        arr.add(n);
-        
-        StringBuilder ans = new StringBuilder();
-        k = k - 1; // Convert to 0-based indexing
-        
-        while (true) {
-            int index = k / fact;
-            ans.append(arr.get(index));
-            arr.remove(index);
-            
-            if (arr.isEmpty()) {
-                break;
-            }
-            
-            k = k % fact;
-            fact = fact / arr.size();
+
+        k = k - 1;
+        helper(arr, k, fact);
+        return ans;
+    }
+
+    public void helper(ArrayList<Integer> arr, int k, int fact) {
+        if (arr.size() == 1) {
+            ans += arr.get(0);
+            return;
         }
-        
-        return ans.toString();
+
+        ans += arr.get(k / fact);
+        arr.remove(k / fact);
+        k = k % fact;
+        fact = fact / arr.size();
+
+        helper(arr, k, fact);
     }
 }
 
