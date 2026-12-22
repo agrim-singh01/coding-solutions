@@ -7,7 +7,9 @@ class Solution {
       }  
       List<Integer> list = new ArrayList<>();
       for(int i=0;i<counts.length;i++){
+        if(counts[i]>0){
         list.add(counts[i]);
+        }
       }
       Collections.sort(list);
       int d =list.size()-k;
