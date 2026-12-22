@@ -61,29 +61,31 @@ Java
 
 **Language:** Java  
 **Runtime:** 5 ms (beats 43.93%)  
-**Memory:** 43.4 MB (beats 64.74%)  
-**Submitted:** 2026-12-22T18:03:47.751Z  
+**Memory:** 43.8 MB (beats 22.54%)  
+**Submitted:** 2026-12-22T18:14:31.460Z  
 
 ```java
 class Solution {
     public int minDeletion(String s, int k) {
-        Map<Character,Integer> map = new HashMap<>();
-        for(int i=0;i<s.length();i++){
-            char ch = s.charAt(i);
-            map.put(ch,map.getOrDefault(ch,0)+1);
-        }
-       List<Integer> list = new ArrayList<>(map.values());
-       Collections.sort(list);
-       int d = list.size()-k;
-       if(d<=0){
+      int[] counts = new int[26];
+      for(int i=0;i<s.length();i++){
+        char ch=s.charAt(i);
+        counts[ch-'a']++;
+      }  
+      List<Integer> list = new ArrayList<>();
+      for(int i=0;i<counts.length;i++){
+        list.add(counts[i]);
+      }
+      Collections.sort(list);
+      int d =list.size()-k;
+      if(d<=0){
         return 0;
-       }
-       int del=0;
-       for(int i=0;i<d;i++){
-            del+=list.get(i);
-       }
-       return del;
-        
+      } 
+      int mindel = 0;
+      for(int i=0;i<d;i++){
+        mindel+=list.get(i);
+      }
+      return mindel;
     }
 }
 ```
