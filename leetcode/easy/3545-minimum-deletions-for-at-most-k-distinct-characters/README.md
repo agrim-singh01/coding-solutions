@@ -60,9 +60,9 @@ Java
 ## Solution
 
 **Language:** Java  
-**Runtime:** 5 ms (beats 43.93%)  
-**Memory:** 43.8 MB (beats 22.54%)  
-**Submitted:** 2026-12-22T18:14:31.460Z  
+**Runtime:** 3 ms (beats 96.53%)  
+**Memory:** 43.6 MB (beats 49.13%)  
+**Submitted:** 2026-12-22T18:16:45.255Z  
 
 ```java
 class Solution {
@@ -74,7 +74,9 @@ class Solution {
       }  
       List<Integer> list = new ArrayList<>();
       for(int i=0;i<counts.length;i++){
+        if(counts[i]>0){
         list.add(counts[i]);
+        }
       }
       Collections.sort(list);
       int d =list.size()-k;
