@@ -6,12 +6,14 @@ class Solution {
     }
     private void solve(int[] arr,List<Integer> temp,List<List<Integer>> res,int k,int i){
         //base  case
-        if(i==arr.length){
-            if(k==0){
-                res.add(new ArrayList<>(temp));
-            }
-            return;
-        }
+        if (k == 0) {
+    res.add(new ArrayList<>(temp));
+    return;
+}
+if (i == arr.length) {
+    return;
+}
+
         /////////////////
         if(arr[i]<=k){
             temp.add(arr[i]);
