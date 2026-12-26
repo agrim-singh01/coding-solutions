@@ -54,9 +54,9 @@ Output: []
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 98.70%)  
-**Memory:** 45 MB (beats 79.45%)  
-**Submitted:** 2026-12-26T16:56:27.482Z  
+**Runtime:** 1 ms (beats 99.89%)  
+**Memory:** 45.1 MB (beats 79.45%)  
+**Submitted:** 2026-12-26T16:56:38.139Z  
 
 ```java
 class Solution {
@@ -67,12 +67,14 @@ class Solution {
     }
     private void solve(int[] arr,List<Integer> temp,List<List<Integer>> res,int k,int i){
         //base  case
-        if(i==arr.length){
-            if(k==0){
-                res.add(new ArrayList<>(temp));
-            }
-            return;
-        }
+        if (k == 0) {
+    res.add(new ArrayList<>(temp));
+    return;
+}
+if (i == arr.length) {
+    return;
+}
+
         /////////////////
         if(arr[i]<=k){
             temp.add(arr[i]);
