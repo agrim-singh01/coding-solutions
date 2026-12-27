@@ -54,34 +54,33 @@ Output: []
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 99.89%)  
-**Memory:** 45.1 MB (beats 79.45%)  
-**Submitted:** 2026-12-26T16:56:38.139Z  
+**Runtime:** 2 ms (beats 98.67%)  
+**Memory:** 45.1 MB (beats 64.81%)  
+**Submitted:** 2026-12-27T17:27:52.632Z  
 
 ```java
 class Solution {
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
         List<List<Integer>> res = new ArrayList<>();
-        solve(candidates,new ArrayList<>(),res,target,0);
+        solve(0,0,candidates,target,new ArrayList<>(),res);
         return res;
     }
-    private void solve(int[] arr,List<Integer> temp,List<List<Integer>> res,int k,int i){
-        //base  case
-        if (k == 0) {
-    res.add(new ArrayList<>(temp));
-    return;
-}
-if (i == arr.length) {
-    return;
-}
-
-        /////////////////
-        if(arr[i]<=k){
-            temp.add(arr[i]);
-            solve(arr,temp,res,k-arr[i],i);
-            temp.remove(temp.size()-1);
+    private void solve(int i,int sum,int[] arr,int target,List<Integer> curr,List<List<Integer>> res){
+        //base case
+        if(i==arr.length){
+            if(target == 0){
+                res.add(new ArrayList<>(curr));
+            }
+            return;
         }
-        solve(arr,temp,res,k,i+1);
+        if(arr[i]<=target){
+            curr.add(arr[i]);
+            solve(i,sum,arr,target-arr[i],curr,res);
+            //backtrack
+            curr.remove(curr.size()-1);
+        }
+        solve(i+1,sum,arr,target,curr,res);
+
     }
 }
 ```
