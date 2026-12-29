@@ -65,67 +65,32 @@ Explanation: Same as Example 1, except with the 5 in the top left corner being m
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 55.44%)  
-**Memory:** 45.9 MB (beats 66.73%)  
-**Submitted:** 2026-12-29T05:42:00.785Z  
+**Runtime:** 2 ms (beats 92.12%)  
+**Memory:** 45.8 MB (beats 79.04%)  
+**Submitted:** 2026-12-29T07:23:33.347Z  
 
 ```java
 class Solution {
     public boolean isValidSudoku(char[][] board) {
-        for(int i=0;i<9;i++){
-            Set<Character> set = new HashSet<>();
+         boolean[][] rows = new boolean[9][9];
+         boolean[][] cols = new boolean[9][9];
+         boolean[][] grids = new boolean[9][9];
+         for(int i=0;i<9;i++){
             for(int j=0;j<9;j++){
                 if(board[i][j]=='.'){
                     continue;
                 }
-                if(set.contains(board[i][j])){
+                int n = board[i][j]-'1';
+                if(rows[i][n] || cols[j][n] ||  grids[(i/3)*3+(j/3)][n]){
                     return false;
                 }
-                set.add(board[i][j]);
+                rows[i][n]=true;
+                cols[j][n]=true;
+                grids[(i/3)*3+(j/3)][n]=true;
+
             }
-        }
-        /////////////////////////////////////////////////////
-        for(int i=0;i<9;i++){
-            Set<Character> set = new HashSet<>();
-            for(int j=0;j<9;j++){
-                if(board[j][i] == '.'){
-                    continue;
-                }
-                if(set.contains(board[j][i])){
-                    return false;
-                }
-                set.add(board[j][i]);
-            }
-        }
-        ///////////////////////////////////////////
-        //checck all 3x3 subgrid
-        for(int i=0;i<9;i+=3){
-            int ei=i+2;
-            for(int j=0;j<9;j+=3){
-                int ej=j+2;
-                if(!checkBox(i,ei,j,ej,board)){
-                    return false;
-                }
-                
-            }
-           
-        }
- return true;
-    }
-    public boolean checkBox(int si,int ei,int sj,int ej,char[][] board){
-        Set<Character> set = new HashSet<>();
-        for(int i=si;i<=ei;i++){
-            for(int j=sj;j<=ej;j++){
-                if(board[j][i] == '.'){
-                    continue;
-                }
-                if(set.contains(board[j][i])){
-                    return false;
-                }
-                set.add(board[j][i]);
-            }
-        }
-        return true;
+         }
+         return true;
     }
 }
 ```
