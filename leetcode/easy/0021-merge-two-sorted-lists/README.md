@@ -48,8 +48,8 @@ Output: [0]
 
 **Language:** Java  
 **Runtime:** 1 ms (beats 21.01%)  
-**Memory:** 44.4 MB (beats 8.54%)  
-**Submitted:** 2027-01-01T08:03:32.788Z  
+**Memory:** 44.2 MB (beats 8.54%)  
+**Submitted:** 2027-01-01T08:08:03.090Z  
 
 ```java
 /**
