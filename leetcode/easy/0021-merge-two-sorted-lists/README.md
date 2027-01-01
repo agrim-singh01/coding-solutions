@@ -47,9 +47,9 @@ Output: [0]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 21.01%)  
-**Memory:** 44.2 MB (beats 8.54%)  
-**Submitted:** 2027-01-01T08:08:03.090Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 44.3 MB (beats 8.54%)  
+**Submitted:** 2027-01-01T08:12:56.889Z  
 
 ```java
 /**
@@ -69,11 +69,11 @@ class Solution {
 
         while (list1 != null && list2 != null) {
             if (list1.val <= list2.val) {
-                current.next = new ListNode(list1.val);
+                current.next = list1;
                 list1 = list1.next;
                  current = current.next;
             } else {
-                current.next = new ListNode(list2.val);
+                current.next = list2;
                 list2 = list2.next;
                  current = current.next;
             }
